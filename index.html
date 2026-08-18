@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dẫn chứng đánh giá — RBX Clothes Maker</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <b>Dẫn chứng đánh giá</b>
+      <span>RBX Clothes Maker</span>
+    </div>
+    <input id="q" type="search" placeholder="Tìm trong dẫn chứng…  (phím /)" autocomplete="off">
+    <div class="top-actions">
+      <button class="btn" id="reset">Xoá ghi chú</button>
+      <button class="btn btn-primary" id="export">Xuất Markdown</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+
+  <aside class="side">
+    <div class="side-h">13 tiêu chí</div>
+    <nav id="nav"></nav>
+  </aside>
+
+  <main>
+
+    <section class="hero">
+      <h1>Dẫn chứng cho 13 tiêu chí đánh giá</h1>
+      <p>
+        Mỗi tiêu chí trong <code>danh_gia.md</code> được đặt cạnh những gì tìm được
+        trong chính repo này: đường dẫn file thật, con số đếm được, và rule mà build cưỡng chế.
+        Chỗ nào repo không có dẫn chứng thì ghi thẳng ở mục <em>Chưa có dẫn chứng</em> —
+        không suy diễn từ những phần khác. Dẫn chứng tìm được ở <b>project khác</b> nằm ở mục riêng, kèm
+        tên project và tình trạng sở hữu (tự viết · toolkit cài sẵn · của đồng nghiệp). Thứ vẫn chỉ là lời
+        khai thì ở mục <em>Tự khai</em>, kèm đúng thứ cần nộp để nó thành dẫn chứng. Ba mức độ tin cậy,
+        ba khối tách bạch — để không thứ nào bị đọc nhầm thành thứ kia.
+      </p>
+      <div class="meta" id="meta"></div>
+      <div class="stats" id="stats"></div>
+
+      <div class="callout">
+        <b>“Mức theo dẫn chứng” là mức mà repo này chống đỡ được — không phải đánh giá con người.</b>
+        Mỗi mức đi kèm lý do trỏ vào dẫn chứng cụ thể, và nêu rõ thứ đang chặn nó ở mức cao hơn.
+        Ba tiêu chí nhóm AI (7 · 8 · 9) gần như không để lại dấu vết trong repo này, nên chúng được chấm
+        bằng dẫn chứng quét từ <b>các project khác trên cùng máy</b> — đặt riêng ở mục
+        <em>Dẫn chứng ở project khác</em>, luôn kèm tên project và tình trạng sở hữu.
+        Thứ vẫn chưa kiểm chứng được thì nằm ở mục <em>Tự khai</em>.
+        Ô <b>Tự đánh giá</b> điền sẵn theo mức đó — sửa thoải mái, lưu trong trình duyệt của bạn
+        (<code>localStorage</code>), không gửi đi đâu, xuất ra Markdown được.
+      </div>
+    </section>
+
+    <div class="sec-h">
+      <h2>Tổng quan</h2>
+      <span id="count"></span>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Tiêu chí</th>
+            <th>Dẫn chứng</th>
+            <th>Chưa có</th>
+            <th>Mức theo dẫn chứng</th>
+            <th>Mức tự chấm</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="sec-h">
+      <h2>Chi tiết từng tiêu chí</h2>
+      <span>Rubric chép nguyên văn · dẫn chứng kèm đường dẫn file</span>
+    </div>
+
+    <div id="cards"></div>
+    <div class="empty-msg" id="no-hit" hidden>Không có tiêu chí nào khớp từ khoá.</div>
+
+    <footer class="foot">
+      Số liệu đếm trên source chính tại thời điểm dựng trang (nhánh <code>duylt_dev</code>, commit <code>d27309f</code>).
+      Con số “683 test” lấy theo <code>README.md</code>; đếm trực tiếp được 624 annotation <code>@Test</code> trên 92 file —
+      chênh lệch là do test có tham số. Các liên kết file là đường dẫn tương đối trong repo.
+    </footer>
+
+  </main>
+</div>
+
+<div class="mask" id="mask" hidden>
+  <div class="dlg">
+    <div class="dlg-h">
+      <b>Xuất Markdown</b>
+      <span>bảng tổng quan + ghi chú của bạn</span>
+      <button class="btn" id="copy">Copy</button>
+      <button class="btn" id="close">Đóng</button>
+    </div>
+    <textarea id="md" spellcheck="false" readonly></textarea>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
